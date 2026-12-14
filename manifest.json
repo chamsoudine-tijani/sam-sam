@@ -1,7 +1,7 @@
 {
-  "name": "Sam-Sam — le tam-tam du matin",
-  "short_name": "Sam-Sam",
-  "description": "Les nouvelles du matin, précises et concises, à lire avant de sortir.",
+  "name": "SAM SAM — le bipper tam-tam",
+  "short_name": "SAM SAM",
+  "description": "Les nouvelles du matin, précises et concises, à lire sur un bipper.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#12100e",

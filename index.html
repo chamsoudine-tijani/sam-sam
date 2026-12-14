@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sam-Sam — le tam-tam du matin</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sam-Sam">
+<meta name="theme-color" content="#12100e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#12100e; --panel:#1c1814; --panel2:#241e18;
+    --ink:#f6efe4; --muted:#a9998a; --amber:#e2923f; --amber2:#f2b25c;
+    --line:rgba(242,178,92,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #3a2a1c 0%, #1a1511 45%, #12100e 75%),
+      var(--bg);
+    min-height:100vh; padding:0 0 28px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+
+  /* ---- entête tam-tam ---- */
+  .hero{position:relative;padding:26px 0 10px;text-align:center;overflow:hidden}
+  .rings{position:absolute;left:50%;top:-120px;width:520px;height:520px;transform:translateX(-50%);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(242,178,92,.13) 0 22%, transparent 22.6%),
+      radial-gradient(circle at 50% 50%, rgba(242,178,92,.10) 0 34%, transparent 34.6%),
+      radial-gradient(circle at 50% 50%, rgba(242,178,92,.07) 0 46%, transparent 46.6%),
+      radial-gradient(circle at 50% 50%, rgba(242,178,92,.045) 0 58%, transparent 58.6%);
+    pointer-events:none;
+  }
+  .brand{position:relative;font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:var(--amber2)}
+  .title{position:relative;font-size:44px;line-height:1;letter-spacing:.06em;margin:6px 0 4px;font-weight:700}
+  .title span{color:var(--amber)}
+  .tagline{position:relative;font-style:italic;color:var(--muted);font-size:14px}
+  .datebar{position:relative;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:12px}
+  .clock{font-variant-numeric:tabular-nums;font-size:30px;letter-spacing:.04em}
+  .datebar .dot{width:5px;height:5px;border-radius:50%;background:var(--amber);opacity:.8}
+  .date{font-size:14px;color:var(--muted);text-transform:capitalize}
+
+  /* ---- bandeau défilant ---- */
+  .ticker{margin:16px -18px 22px;background:linear-gradient(90deg,#e2923f,#c9752c);color:#1a1206;
+    overflow:hidden;white-space:nowrap;padding:9px 0;border-top:1px solid rgba(0,0,0,.2);border-bottom:1px solid rgba(0,0,0,.2)}
+  .ticker div{display:inline-block;padding-left:100%;animation:slide 46s linear infinite;font-size:13.5px;letter-spacing:.02em}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+  /* ---- sommaire ---- */
+  .lede{font-size:16px;line-height:1.5;color:#e6dccd;margin:0 0 22px}
+  .lede b{color:#fff}
+
+  .item{position:relative;padding:16px 16px 15px 18px;margin-bottom:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;display:block;text-decoration:none;color:inherit}
+  .item:active{background:var(--panel2)}
+  .kicker{display:flex;align-items:center;gap:8px;font-family:-apple-system,system-ui,sans-serif;
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber2);margin-bottom:7px}
+  .kicker .num{color:var(--muted);letter-spacing:.05em}
+  .headline{font-size:19.5px;line-height:1.32;margin:0 0 6px;font-weight:700}
+  .body{font-size:15px;line-height:1.46;color:#d9cec0;margin:0}
+  .src{font-family:-apple-system,system-ui,sans-serif;font-size:11px;color:#8d7f70;margin-top:9px;letter-spacing:.03em}
+
+  .big .headline{font-size:21px}
+
+  /* le chiffre */
+  .figure{display:flex;align-items:center;gap:16px;padding:18px;border-radius:14px;margin:6px 0 12px;
+    background:linear-gradient(135deg,#2a1f14,#1c1814);border:1px solid rgba(242,178,92,.3)}
+  .figure .n{font-size:34px;font-weight:700;color:var(--amber2);line-height:1;white-space:nowrap}
+  .figure .t{font-size:13.5px;line-height:1.4;color:#d9cec0}
+
+  /* à suivre */
+  h2{font-family:-apple-system,system-ui,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+  h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  .agenda{list-style:none;padding:0;margin:0}
+  .agenda li{font-size:14.5px;line-height:1.45;color:#d9cec0;padding:9px 0 9px 18px;position:relative;border-bottom:1px solid rgba(242,178,92,.1)}
+  .agenda li:before{content:"";position:absolute;left:2px;top:16px;width:6px;height:6px;border-radius:50%;background:var(--amber);opacity:.85}
+
+  /* ---- lecteur ---- */
+  .player{margin:26px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .player button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(180deg,#f0a94f,#d07f2c);color:#1a1206;border:0;border-radius:12px;
+    padding:15px 16px;font-size:16px;font-weight:700;font-family:-apple-system,system-ui,sans-serif;letter-spacing:.02em}
+  .player button:active{transform:scale(.99)}
+  .player p{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 4px 2px;line-height:1.4}
+
+  footer{margin-top:24px;text-align:center;font-family:-apple-system,system-ui,sans-serif;
+    font-size:11px;color:#7d7062;line-height:1.6}
+  footer b{color:#a9998a;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="rings"></div>
+    <div class="brand">Le tam-tam du matin</div>
+    <h1 class="title">SAM<span>-</span>SAM</h1>
+    <div class="tagline">ce qu'il faut savoir avant de sortir</div>
+    <div class="datebar">
+      <div class="clock" id="clock">--:--</div>
+      <div class="dot"></div>
+      <div class="date" id="date">lundi 14 décembre</div>
+    </div>
+  </header>
+
+  <div class="ticker"><div>Budget : quatre motions de censure, puis un nouveau 49.3 &nbsp;•&nbsp; G20 à Miami, Macron sur place &nbsp;•&nbsp; Séisme en Chine : au moins 61 morts &nbsp;•&nbsp; OM 2-1 Lyon dans l'Olympico &nbsp;•&nbsp; Gaz : +70 % en un an &nbsp;•&nbsp; Grisaille sur la moitié du pays, soleil au sud &nbsp;•&nbsp;</div></div>
+
+  <p class="lede">Lundi 14 décembre. <b>Sept nouvelles</b> et un chiffre, trente secondes de lecture.</p>
+
+  <a class="item big" href="https://www.boursorama.com/actualite-economique/actualites/budget-quatre-motions-de-censure-pour-le-prix-d-une-lecornu-attendu-sur-les-depenses-2754f05f69af642a06fc4ed5907179b6" target="_blank" rel="noopener">
+    <div class="kicker"><span class="num">01</span> France — Budget</div>
+    <h3 class="headline">Quatre motions de censure, puis encore un 49.3</h3>
+    <p class="body">Sébastien Lecornu affronte ce lundi quatre motions de censure de la gauche, vouées à l'échec sans le RN, avant de repasser par un 49.3 pour les dépenses. Adoption définitive visée vendredi 18.</p>
+    <div class="src">AFP</div>
+  </a>
+
+  <a class="item" href="https://www.liberation.fr/international/europe/budget-2027-mouvement-lyceen-g20-en-floride-lactu-de-ce-lundi-14-decembre-au-matin-20261214_2WXAMURO45E5PCOH5TYY5TEOCY/" target="_blank" rel="noopener">
+    <div class="kicker"><span class="num">02</span> France — Lycées</div>
+    <h3 class="headline">Rassemblements interdits près de 16 lycées parisiens</h3>
+    <p class="body">La préfecture de police interdit tout rassemblement non déclaré aux abords de seize lycées de la capitale, dès lundi et jusqu'à vendredi : la dernière semaine avant les vacances.</p>
+    <div class="src">Libération</div>
+  </a>
+
+  <a class="item big" href="https://www.rfi.fr/fr/en-bref/" target="_blank" rel="noopener">
+    <div class="kicker"><span class="num">03</span> Monde — G20</div>
+    <h3 class="headline">Le G20 s'ouvre chez Trump, à Miami</h3>
+    <p class="body">Xi Jinping, Lula et Claudia Sheinbaum sont en Floride ; Poutine intervient en visioconférence et Zelensky n'a pas été invité. Emmanuel Macron est arrivé dimanche soir pour défendre le soutien à Kiev.</p>
+    <div class="src">AFP · RFI</div>
+  </a>
+
+  <a class="item big" href="https://www.lefigaro.fr/international?page=227" target="_blank" rel="noopener">
+    <div class="kicker"><span class="num">04</span> Monde — Chine</div>
+    <h3 class="headline">Séisme dans le Gansu : au moins 61 morts</h3>
+    <p class="body">La secousse de magnitude 5,8 a frappé le nord-ouest du pays tôt lundi matin, faisant aussi 116 blessés. Les secours sont compliqués par la neige et le froid.</p>
+    <div class="src">Chine Nouvelle · Le Figaro</div>
+  </a>
+
+  <a class="item" href="https://www.boursorama.com/bourse/actualites/les-marches-boursiers-asiatiques-rebondissent-a-l-approche-des-decisions-sur-les-taux-d-interet-et-du-test-de-nvidia-14bf538c3d873b9419548bdb218308fb" target="_blank" rel="noopener">
+    <div class="kicker"><span class="num">05</span> Économie</div>
+    <h3 class="headline">Trois banques centrales sur le pont</h3>
+    <p class="body">BCE, Banque du Japon et Banque d'Angleterre devraient relever leurs taux d'un quart de point cette semaine. En Asie, les Bourses respirent après la claque subie sur les valeurs de l'IA.</p>
+    <div class="src">Reuters</div>
+  </a>
+
+  <a class="item big" href="https://www.lefigaro.fr/sports/football/ligue-1/ligue-1-le-psg-creuse-l-ecart-bataille-serree-pour-le-podium-le-havre-espere-le-classement-apres-la-14e-journee-20261214" target="_blank" rel="noopener">
+    <div class="kicker"><span class="num">06</span> Sport — Ligue 1</div>
+    <h3 class="headline">L'OM gagne l'Olympico, le PSG prend le large</h3>
+    <p class="body">Marseille s'impose à Lyon 2-1, avec un doublé d'Amine Gouiri, et reste dauphin. Paris garde huit points d'avance après son 2-0 dans le derby ; Le Havre demeure dernier.</p>
+    <div class="src">Le Figaro</div>
+  </a>
+
+  <a class="item" href="https://meteofrance.com/" target="_blank" rel="noopener">
+    <div class="kicker"><span class="num">07</span> Météo</div>
+    <h3 class="headline">Grisaille partout, soleil au sud</h3>
+    <p class="body">Nuages et quelques pluies faibles sur une grande partie du pays, ciel dégagé des Pyrénées à la Provence. 11 °C à Paris, 8 à Strasbourg, 16 à Marseille ; mistral jusqu'à 80 km/h.</p>
+    <div class="src">Météo-France</div>
+  </a>
+
+  <div class="figure">
+    <div class="n">+70 %</div>
+    <div class="t">la hausse du prix du gaz en un an, qui pousse des foyers à réduire ou couper le chauffage.</div>
+  </div>
+
+  <h2>À suivre aujourd'hui</h2>
+  <ul class="agenda">
+    <li>Ouverture du procès de six religieux de Riaumont, à Béthune, pour violences sur des mineurs entre 2007 et 2019.</li>
+    <li>Le pape Léon XIV annonce sept nouveaux cardinaux, dont Mgr Laurent Ulrich, archevêque de Paris.</li>
+  </ul>
+
+  <div class="player">
+    <button id="play">▸ Écouter le tam-tam</button>
+    <p>Trois coups de tambour, comme le générique du matin.</p>
+  </div>
+
+  <footer>
+    <b>Sam-Sam</b> · édition du lundi 14 décembre 2026, 7 h 50<br>
+    Faits vérifiés à la source. Touchez une nouvelle pour ouvrir l'article.
+  </footer>
+</div>
+
+<script>
+  // horloge et date locales
+  (function(){
+    var d = new Date();
+    var jours = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    var mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    document.getElementById('date').textContent = jours[d.getDay()] + ' ' + d.getDate() + ' ' + mois[d.getMonth()];
+    function tick(){
+      var n = new Date(), h = n.getHours(), m = n.getMinutes();
+      document.getElementById('clock').textContent = (h<10?'0':'')+h + ':' + (m<10?'0':'')+m;
+    }
+    tick(); setInterval(tick, 10000);
+  })();
+
+  // tam-tam : tambour parlé en Web Audio, aucun fichier externe
+  document.getElementById('play').addEventListener('click', function(){
+    var C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    var ctx = new C();
+    var master = ctx.createGain(); master.gain.value = 0.85; master.connect(ctx.destination);
+
+    function coup(t0, f0, f1, dur, gain){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, t0);
+      o.frequency.exponentialRampToValueAtTime(f1, t0 + dur * 0.8);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+      // peau du tambour
+      var buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.09), ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < data.length; i++) data[i] = (Math.random()*2-1) * Math.pow(1 - i/data.length, 3);
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var bg = ctx.createGain(); bg.gain.value = gain * 0.35;
+      var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1600;
+      src.connect(f); f.connect(bg); bg.connect(master);
+      src.start(t0);
+    }
+
+    var t = ctx.currentTime + 0.08;
+    // dum ... dum-dum ... tek-tek-dum
+    coup(t,          150,  62, 0.55, 0.95);
+    coup(t + 0.62,   145,  60, 0.50, 0.85);
+    coup(t + 0.90,   160,  70, 0.38, 0.70);
+    coup(t + 1.35,   340, 170, 0.16, 0.40);
+    coup(t + 1.50,   330, 165, 0.16, 0.40);
+    coup(t + 1.68,   420, 190, 0.14, 0.35);
+    coup(t + 2.02,   150,  58, 0.62, 1.00);
+
+    setTimeout(function(){ try{ ctx.close(); }catch(e){} }, 3200);
+  });
+</script>
+</body>
+</html>

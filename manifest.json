@@ -1,0 +1,14 @@
+{
+  "name": "Sam-Sam — le tam-tam du matin",
+  "short_name": "Sam-Sam",
+  "description": "Les nouvelles du matin, précises et concises, à lire avant de sortir.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#12100e",
+  "theme_color": "#12100e",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
